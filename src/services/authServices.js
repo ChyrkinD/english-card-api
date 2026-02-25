@@ -1,0 +1,31 @@
+import bcrypt from 'bcrypt';
+
+import User from '../db/models/User.js';
+import HttpError from '../helpers/errors/HttpError.js';
+import { createToken } from '../helpers/jwtToken.js';
+
+export const findUser = where => User.findOne({ where });
+
+export const registerUser = async payload => {
+    const user = await findUser({ email: payload.email });
+    if (user) throw HttpError(409, 'Email in use');
+    const hashPassword = await bcrypt.hash(payload.password, 10);
+    return User.create({ ...payload, password: hashPassword });
+};
+
+export const loginUser = async ({ email, password }) => {
+    const user = await findUser({ email });
+    if (!user) throw HttpError(401, 'Email or password is wrong');
+    const passwordConfirm = await bcrypt.compare(password, user.password);
+    if (!passwordConfirm) throw HttpError(401, 'Email or password is wrong');
+    const payload = {
+        id: user.id,
+    };
+    const token = createToken(payload);
+    await user.update({ token });
+    return user;
+};
+
+export const logoutUser = async user => {
+    return user.update({ token: null });
+};
