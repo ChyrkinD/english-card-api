@@ -22,7 +22,14 @@ export const getOneCardController = async (req, res) => {
 };
 
 export const createCardController = async (req, res) => {
-    const data = await addCard(req.body);
+    const data = await addCard(
+        {
+            ...req.body,
+            card_number: Number(req.body.card_number),
+            topic: Number(req.body.topic),
+        },
+        req.file
+    );
     res.status(201).json({
         status: 'success',
         code: 201,
