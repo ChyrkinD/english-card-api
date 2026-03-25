@@ -21,11 +21,6 @@ export const cardAddSchema = Joi.object({
         'string.base': 'word examples must be string',
         'string.empty': 'word examples cannot be empty',
     }),
-    audio_file: Joi.string().required().messages({
-        'any.required': 'word audio_file must be exist.',
-        'string.base': 'word audio_file must be string',
-        'string.empty': 'word audio_file cannot be empty',
-    }),
     translation: Joi.string().required().messages({
         'any.required': 'translation translation must be exist.',
         'string.base': 'translation translation must be string',
