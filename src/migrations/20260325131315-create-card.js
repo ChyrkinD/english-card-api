@@ -9,7 +9,7 @@ export default {
         type: Sequelize.INTEGER,
       },
       cardNumber: {
-        type: Sequelize.NUMBER,
+        type: Sequelize.INTEGER,
         allowNull: false,
         unique: false,
       },

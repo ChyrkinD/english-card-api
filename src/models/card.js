@@ -32,7 +32,7 @@ export default (sequelize, DataTypes) => {
   }
   Card.init(
     {
-      card_number: {
+      cardNumber: {
         type: DataTypes.INTEGER,
         allowNull: false,
         unique: false,

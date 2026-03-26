@@ -9,7 +9,7 @@ export default {
         type: Sequelize.INTEGER,
       },
       translation: {
-        type: Sequelize.NUMBER,
+        type: Sequelize.INTEGER,
         allowNull: false,
       },
       examples_translation: {
