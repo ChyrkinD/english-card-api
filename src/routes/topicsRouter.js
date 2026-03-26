@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import {
-    getAllTopicsController,
-    getOneTopicController,
-    createTopisController,
+  getAllTopicsController,
+  getOneTopicController,
+  createTopisController,
 } from '../controllers/topicsController.js';
-import validateBody from '../helpers/validation/validateBody.js';
-import { topicAddSchema } from '../helpers/validation/schemas/topicsSchemas.js';
+import validateBody from '../helpers/validateBody.js';
+import { topicAddSchema } from '../schemas/topicsSchemas.js';
 
 const topicRouter = new Router();
 

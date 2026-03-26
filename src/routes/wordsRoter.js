@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import {
-    getAllWordsController,
-    getOneWordController,
-    getWordWithTranslationController,
-    updateCardController,
+  getAllWordsController,
+  getOneWordController,
+  getWordWithTranslationController,
+  updateCardController,
 } from '../controllers/wordsControllers.js';
-import validateBody from '../helpers/validation/validateBody.js';
-import { wordUpdateSchema } from '../helpers/validation/schemas/wordsSchemas.js';
+import validateBody from '../helpers/validateBody.js';
+import { wordUpdateSchema } from '../schemas/wordsSchemas.js';
 
 const wordRouter = new Router();
 
